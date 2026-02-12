@@ -40,6 +40,14 @@ body {
 
 .premium-gradient {
   background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .text-gradient {
@@ -50,7 +58,7 @@ body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -58,12 +66,20 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
+  background: linear-gradient(to bottom, #38bdf8, #818cf8);
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #38bdf8;
+}
+
+.glow {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
 }
 
 @layer utilities {

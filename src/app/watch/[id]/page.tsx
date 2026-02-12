@@ -9,14 +9,25 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
 
   if (!streamingData || !streamingData.sources || streamingData.sources.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[70vh] gap-6 px-4">
-        <h2 className="text-3xl font-bold text-white text-center">Video links not found</h2>
-        <p className="text-slate-400 text-center max-w-md">
-          We couldn't retrieve the streaming links for this episode. This might be due to a server error or the content being unavailable.
-        </p>
-        <Link href="/" className="premium-gradient px-8 py-3 rounded-full text-white font-bold">
-          Back to Home
-        </Link>
+      <div className="flex flex-col items-center justify-center min-h-[70vh] gap-8 px-4 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-500/10 blur-[120px] rounded-full -z-10" />
+        <div className="p-12 glass rounded-[2rem] flex flex-col items-center gap-6 max-w-2xl border-white/5 shadow-2xl">
+          <div className="w-20 h-20 rounded-full bg-slate-900 flex items-center justify-center border border-white/10">
+            <Info className="w-10 h-10 text-sky-400" />
+          </div>
+          <h2 className="text-4xl font-black text-white text-center tracking-tight">Stream Unavailable</h2>
+          <p className="text-slate-400 text-center text-lg leading-relaxed">
+            The void has consumed this episode. We tried multiple gateways, but the streaming links remain hidden in the shadows of the digital realm.
+          </p>
+          <div className="flex gap-4 mt-4">
+            <Link href="/" className="premium-gradient px-10 py-4 rounded-full text-white font-bold hover:scale-105 transition-transform shadow-lg shadow-sky-500/20">
+              Return Home
+            </Link>
+            <Link href="/search" className="bg-white/5 hover:bg-white/10 px-10 py-4 rounded-full text-white font-bold transition-all border border-white/10 backdrop-blur-md">
+              Search Others
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }

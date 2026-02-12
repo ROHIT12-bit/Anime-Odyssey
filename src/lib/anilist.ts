@@ -210,3 +210,19 @@ export async function searchAnime(search: string, page = 1, perPage = 20) {
 export async function getAnimeDetails(id: number) {
   return client.request(ANIME_DETAILS_QUERY, { id });
 }
+
+const titleIdCache = new Map<string, number | null>();
+
+export async function findAnimeIdByTitle(title: string): Promise<number | null> {
+  if (titleIdCache.has(title)) return titleIdCache.get(title)!;
+
+  try {
+    const data: any = await client.request(SEARCH_QUERY, { search: title, page: 1, perPage: 1 });
+    const id = data?.Page?.media[0]?.id || null;
+    titleIdCache.set(title, id);
+    return id;
+  } catch (error) {
+    console.error(`Error finding ID for ${title}:`, error);
+    return null;
+  }
+}
