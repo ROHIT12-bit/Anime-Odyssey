@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const CONSUMET_URL = 'https://consumet-api-alpha.vercel.app'; // Stable public instance
+const CONSUMET_URL = process.env.NEXT_PUBLIC_CONSUMET_URL || 'https://consumet-api-alpha.vercel.app'; // Stable public instance fallback
 
 const api = axios.create({
   baseURL: CONSUMET_URL,

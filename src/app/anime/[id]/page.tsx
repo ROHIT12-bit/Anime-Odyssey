@@ -1,13 +1,25 @@
 import { getAnimeDetails } from '@/lib/anilist';
 import { getAnimeEpisodes } from '@/lib/consumet';
-import { Star, Clock, Calendar, Tv, Users } from 'lucide-react';
+import { Star, Clock, Calendar, Tv, Users, Play } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import FavoriteButton from '@/components/ui/FavoriteButton';
 
 export default async function AnimeDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const animeData = await getAnimeDetails(parseInt(id));
-  const anime = animeData.Media;
+  const anime = animeData?.Media;
+
+  if (!anime) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[70vh] gap-6 px-4">
+        <h2 className="text-3xl font-bold text-white text-center">Anime not found</h2>
+        <Link href="/" className="premium-gradient px-8 py-3 rounded-full text-white font-bold">
+          Back to Home
+        </Link>
+      </div>
+    );
+  }
 
   // Try to get episodes from Consumet (mapping AniList ID)
   const episodes = await getAnimeEpisodes(id);
@@ -16,23 +28,28 @@ export default async function AnimeDetail({ params }: { params: Promise<{ id: st
     <div className="flex flex-col pb-20">
       {/* Banner */}
       <div className="relative h-[40vh] md:h-[50vh] w-full">
-        <img
+        <Image
           src={anime.bannerImage || anime.coverImage.extraLarge}
           alt={anime.title.userPreferred}
-          className="w-full h-full object-cover"
+          fill
+          className="object-cover"
+          priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent relative z-10" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-32 relative z-10 w-full">
         <div className="flex flex-col md:flex-row gap-8">
           {/* Cover */}
           <div className="flex-shrink-0 w-48 md:w-64 mx-auto md:mx-0">
-            <img
-              src={anime.coverImage.extraLarge}
-              alt={anime.title.userPreferred}
-              className="w-full aspect-[2/3] object-cover rounded-2xl shadow-2xl border-4 border-slate-900"
-            />
+            <div className="relative w-full aspect-[2/3] rounded-2xl shadow-2xl border-4 border-slate-900 overflow-hidden">
+              <Image
+                src={anime.coverImage.extraLarge}
+                alt={anime.title.userPreferred}
+                fill
+                className="object-cover"
+              />
+            </div>
 
             <div className="mt-6 flex flex-col gap-3">
               <FavoriteButton anime={{
@@ -60,9 +77,21 @@ export default async function AnimeDetail({ params }: { params: Promise<{ id: st
 
           {/* Details */}
           <div className="flex-grow flex flex-col gap-6 pt-4">
-            <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-              {anime.title.userPreferred}
-            </h1>
+            <div className="flex flex-col gap-4">
+              <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight">
+                {anime.title.userPreferred}
+              </h1>
+              {episodes && episodes.length > 0 && (
+                <div className="flex gap-4">
+                  <Link
+                    href={`/watch/${episodes[0].id}`}
+                    className="premium-gradient px-8 py-3 rounded-full text-white font-bold flex items-center gap-2 w-fit hover:scale-105 transition-transform"
+                  >
+                    <Play className="fill-current w-5 h-5" /> WATCH EPISODE 1
+                  </Link>
+                </div>
+              )}
+            </div>
 
             <div className="flex flex-wrap gap-4 items-center text-sm font-medium">
               <span className="flex items-center gap-1 text-yellow-400">

@@ -7,7 +7,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const streamingData = await getStreamingLinks(decodeURIComponent(id));
 
-  if (!streamingData || !streamingData.sources) {
+  if (!streamingData || !streamingData.sources || streamingData.sources.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] gap-6 px-4">
         <h2 className="text-3xl font-bold text-white text-center">Video links not found</h2>
@@ -22,6 +22,17 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
   }
 
   const defaultSource = streamingData.sources.find((s: any) => s.quality === 'default' || s.quality === 'auto') || streamingData.sources[0];
+
+  if (!defaultSource) {
+     return (
+      <div className="flex flex-col items-center justify-center min-h-[70vh] gap-6 px-4">
+        <h2 className="text-3xl font-bold text-white text-center">Source not available</h2>
+        <Link href="/" className="premium-gradient px-8 py-3 rounded-full text-white font-bold">
+          Back to Home
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">

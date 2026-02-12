@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌌 Anime Odyssey
 
-## Getting Started
+**Anime Odyssey** is a premium, fully animated anime streaming platform built with Next.js 15, Framer Motion, and the AniList GraphQL API. Designed for a cinematic viewing experience with a glassmorphic aesthetic.
 
-First, run the development server:
+Built by **Rioshin** ([https://github.com/Rioshin2025](https://github.com/Rioshin2025))
+
+## ✨ Features
+
+- 🎬 **Premium Video Player**: Integrated with Artplayer for a high-end streaming experience.
+- 🎭 **Cinematic Animations**: Smooth transitions and hover effects using Framer Motion.
+- 🔍 **Powerful Search**: Search through thousands of titles via AniList integration.
+- 📅 **Airing Schedule**: Keep track of the latest releases in real-time.
+- ❤️ **Favorites & Watchlist**: Save your favorite anime to your personal collection (powered by MongoDB).
+- 📱 **Fully Responsive**: Optimized for desktop, tablet, and mobile devices.
+- 🎨 **Glassmorphic UI**: High-end design with blurred backgrounds and neon accents.
+
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **API**: AniList GraphQL API & Consumet API
+- **Database**: MongoDB (via Mongoose)
+- **Player**: Artplayer
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- MongoDB URI
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Rioshin2025/anime-odyssey.git
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up environment variables:
+   Create a `.env.local` file in the root directory:
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   ```
+
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 🧪 Testing
+
+The project includes a Playwright test suite for core functionality.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx playwright test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📜 License
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Distributed under the MIT License. See `LICENSE` for more information.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Made with ❤️ by Rioshin*

@@ -60,6 +60,40 @@ export const POPULAR_QUERY = gql`
         genres
         averageScore
         format
+        status
+        episodes
+        nextAiringEpisode {
+          airingAt
+          timeUntilAiring
+          episode
+        }
+      }
+    }
+  }
+`;
+
+export const TOP_RATED_QUERY = gql`
+  query ($page: Int, $perPage: Int) {
+    Page(page: $page, perPage: $perPage) {
+      media(sort: SCORE_DESC, type: ANIME) {
+        id
+        idMal
+        title {
+          romaji
+          english
+          native
+          userPreferred
+        }
+        coverImage {
+          extraLarge
+          large
+          color
+        }
+        bannerImage
+        description
+        genres
+        averageScore
+        format
       }
     }
   }
@@ -163,6 +197,10 @@ export async function getTrending(page = 1, perPage = 20) {
 
 export async function getPopular(page = 1, perPage = 20) {
   return client.request(POPULAR_QUERY, { page, perPage });
+}
+
+export async function getTopRated(page = 1, perPage = 20) {
+  return client.request(TOP_RATED_QUERY, { page, perPage });
 }
 
 export async function searchAnime(search: string, page = 1, perPage = 20) {
