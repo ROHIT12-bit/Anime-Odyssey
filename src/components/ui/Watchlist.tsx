@@ -14,7 +14,11 @@ export default function Watchlist() {
       try {
         const res = await fetch('/api/favorites');
         const data = await res.json();
-        setFavorites(data);
+        if (Array.isArray(data)) {
+          setFavorites(data);
+        } else {
+          setFavorites([]);
+        }
       } catch (error) {
         console.error('Failed to fetch favorites', error);
       } finally {

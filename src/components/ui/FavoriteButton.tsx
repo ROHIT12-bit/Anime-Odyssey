@@ -23,8 +23,10 @@ export default function FavoriteButton({ anime }: FavoriteButtonProps) {
       try {
         const res = await fetch('/api/favorites');
         const favorites = await res.json();
-        const found = favorites.some((f: any) => f.animeId === anime.id.toString());
-        setIsFavorite(found);
+        if (Array.isArray(favorites)) {
+          const found = favorites.some((f: any) => f.animeId === anime.id.toString());
+          setIsFavorite(found);
+        }
       } catch (error) {
         console.error('Failed to check favorites', error);
       } finally {
