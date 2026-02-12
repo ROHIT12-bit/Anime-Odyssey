@@ -27,7 +27,7 @@ export async function getStreamingLinks(episodeId: string) {
   // unless it's the meta-anilist episode ID which is supposed to be mapped.
   try {
     // Try zoro first as it's higher quality usually
-    let { data } = await api.get(`/meta/anilist/watch/${episodeId}?provider=zoro`);
+    const { data } = await api.get(`/meta/anilist/watch/${episodeId}?provider=zoro`);
     if (data && data.sources && data.sources.length > 0) {
       return data;
     }

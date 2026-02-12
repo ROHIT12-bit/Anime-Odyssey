@@ -6,7 +6,7 @@ import { Star, PlayCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Watchlist() {
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
